@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<div th:fragment="content">
+    <div class="card p-4">
+        <h2 class="mb-4"><i class="bi bi-plus-square"></i> Tạo Đơn Thuốc Mới</h2>
+        
+        <form th:action="@{/prescriptions/save}" th:object="${prescription}" method="post">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label class="form-label">Mã Bệnh Nhân</label>
+                    <input type="text" th:field="*{patientCode}" class="form-control" required>
+                </div>
+                <div class="col-md-8 mb-3">
+                    <label class="form-label">Tên Bệnh Nhân</label>
+                    <input type="text" th:field="*{patientName}" class="form-control" required>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Chẩn Đoán</label>
+                <textarea th:field="*{diagnosis}" class="form-control" rows="2" required></textarea>
+            </div>
+
+            <hr>
+            <h4 class="mb-3">Chi tiết thuốc</h4>
+            
+            <div th:each="detail, itemStat : *{details}" class="border p-3 rounded mb-3 bg-light">
+                <div class="row">
+                    <div class="col-md-5 mb-2">
+                        <label class="form-label">Chọn thuốc</label>
+                        <select th:field="*{details[__${itemStat.index}__].medicine.id}" class="form-select" required>
+                            <option value="">-- Chọn thuốc --</option>
+                            <option th:each="m : ${medicines}" th:value="${m.id}" th:text="${m.name + ' (' + m.unit + ') - ' + m.price + 'đ'}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-2">
+                        <label class="form-label">Số lượng</label>
+                        <input type="number" th:field="*{details[__${itemStat.index}__].quantity}" class="form-control" min="1" required>
+                        <div th:if="${#fields.hasErrors('details[' + itemStat.index + '].quantity')}" th:errors="*{details[__${itemStat.index}__].quantity}" class="text-danger small"></div>
+                    </div>
+                    <div class="col-md-4 mb-2">
+                        <label class="form-label">Cách dùng</label>
+                        <input type="text" th:field="*{details[__${itemStat.index}__].usageInstructions}" class="form-control" placeholder="Ví dụ: Uống sau ăn...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 mt-4">
+                <a href="/prescriptions" class="btn btn-outline-secondary">Hủy bỏ</a>
+                <button type="submit" class="btn btn-success"><i class="bi bi-save"></i> Lưu đơn thuốc</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

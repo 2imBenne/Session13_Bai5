@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html}">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<div th:fragment="content">
+    <div class="mb-3">
+        <a href="/prescriptions" class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-left"></i> Quay lại danh sách</a>
+    </div>
+
+    <div class="card p-4 mb-4">
+        <div class="row">
+            <div class="col-md-6">
+                <h2 class="text-primary mb-1">ĐƠN THUỐC #<span th:text="${prescription.id}"></span></h2>
+                <p class="text-muted">Ngày lập: <span th:text="${#dates.format(prescription.createdDate, 'dd/MM/yyyy')}"></span></p>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <div class="badge bg-success p-2 fs-6">Trạng thái: Đã cấp phát</div>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Thông tin bệnh nhân</h5>
+                <table class="table table-borderless">
+                    <tr>
+                        <td width="40%">Mã bệnh nhân:</td>
+                        <th th:text="${prescription.patientCode}"></th>
+                    </tr>
+                    <tr>
+                        <td>Tên bệnh nhân:</td>
+                        <th th:text="${prescription.patientName}"></th>
+                    </tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <h5>Chẩn đoán</h5>
+                <div class="p-3 bg-light rounded" th:text="${prescription.diagnosis}"></div>
+            </div>
+        </div>
+
+        <h5>Danh mục thuốc chỉ định</h5>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead class="table-light">
+                <tr>
+                    <th>STT</th>
+                    <th>Tên thuốc</th>
+                    <th>Đơn vị</th>
+                    <th>Số lượng</th>
+                    <th>Hướng dẫn sử dụng</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="detail, iter : ${prescription.details}">
+                    <td th:text="${iter.count}"></td>
+                    <td th:text="${detail.medicine.name}" class="fw-bold"></td>
+                    <td th:text="${detail.medicine.unit}"></td>
+                    <td th:text="${detail.quantity}"></td>
+                    <td th:text="${detail.usageInstructions}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
